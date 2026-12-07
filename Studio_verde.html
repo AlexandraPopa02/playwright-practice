@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio Verde — Programează un curs</title>
+<style>
+  :root {
+    --bg: #F6F3EC;
+    --panel: #FFFFFF;
+    --ink: #1F2A22;
+    --muted: #5C6B5E;
+    --accent: #2F5D3A;
+    --accent-soft: #DCE9DD;
+    --error: #B3402B;
+    --border: #D8D2C2;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14181A;
+      --panel: #1D2321;
+      --ink: #ECEFE9;
+      --muted: #9CA89D;
+      --accent: #7BB88C;
+      --accent-soft: #223429;
+      --border: #303A33;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14181A;
+    --panel: #1D2321;
+    --ink: #ECEFE9;
+    --muted: #9CA89D;
+    --accent: #7BB88C;
+    --accent-soft: #223429;
+    --border: #303A33;
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); height: 100%; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 48px 20px 80px; }
+  header { margin-bottom: 32px; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 0.9rem; margin: 0 0 6px; }
+  h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 8px; letter-spacing: -0.01em; }
+  .lede { color: var(--muted); margin: 0; max-width: 46ch; }
+
+  form {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    display: grid;
+    gap: 20px;
+  }
+  .field { display: grid; gap: 6px; }
+  label { font-weight: 600; font-size: 0.92rem; }
+  .hint { color: var(--muted); font-size: 0.82rem; }
+  input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {
+    font: inherit;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    width: 100%;
+  }
+  textarea { resize: vertical; min-height: 80px; }
+  input:focus, select:focus, textarea:focus, button:focus, input[type="checkbox"]:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .error-msg {
+    color: var(--error);
+    font-size: 0.82rem;
+    min-height: 1.1em;
+  }
+  .field.invalid input, .field.invalid select, .field.invalid textarea {
+    border-color: var(--error);
+  }
+
+  fieldset {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: grid;
+    gap: 8px;
+  }
+  legend { font-weight: 600; font-size: 0.92rem; padding: 0 4px; }
+  .radio-row { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+
+  .checkbox-row { display: flex; align-items: flex-start; gap: 8px; }
+  .checkbox-row input { margin-top: 4px; }
+  .checkbox-row label { font-weight: 400; }
+
+  button[type="submit"] {
+    font: inherit;
+    font-weight: 600;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    cursor: pointer;
+    justify-self: start;
+  }
+  button[type="submit"]:hover { filter: brightness(1.05); }
+
+  .success {
+    display: none;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 20px;
+  }
+  .success.visible { display: block; }
+  .success strong { display: block; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Studio Verde</p>
+    <h1>Programează-te la un curs</h1>
+    <p class="lede">Completează formularul și te contactăm pentru confirmare. Câmpurile marcate sunt obligatorii.</p>
+  </header>
+
+  <form id="booking-form" novalidate>
+    <div class="field" id="field-name">
+      <label for="name">Nume complet *</label>
+      <input type="text" id="name" name="name" data-testid="input-name" autocomplete="name">
+      <p class="error-msg" id="error-name"></p>
+    </div>
+
+    <div class="field" id="field-email">
+      <label for="email">Email *</label>
+      <input type="email" id="email" name="email" data-testid="input-email" autocomplete="email">
+      <p class="error-msg" id="error-email"></p>
+    </div>
+
+    <div class="field" id="field-phone">
+      <label for="phone">Telefon</label>
+      <input type="tel" id="phone" name="phone" data-testid="input-phone" placeholder="07xx xxx xxx">
+      <p class="hint">Opțional — te sunăm doar dacă e nevoie.</p>
+    </div>
+
+    <div class="field" id="field-course">
+      <label for="course">Curs *</label>
+      <select id="course" name="course" data-testid="select-course">
+        <option value="">Alege un curs</option>
+        <option value="yoga">Yoga — începători</option>
+        <option value="pilates">Pilates — intermediar</option>
+        <option value="stretching">Stretching — toate nivelurile</option>
+      </select>
+      <p class="error-msg" id="error-course"></p>
+    </div>
+
+    <fieldset>
+      <legend>Perioadă preferată *</legend>
+      <div class="radio-row">
+        <input type="radio" id="time-morning" name="time" value="dimineata" data-testid="radio-morning">
+        <label for="time-morning">Dimineața</label>
+      </div>
+      <div class="radio-row">
+        <input type="radio" id="time-evening" name="time" value="seara" data-testid="radio-evening">
+        <label for="time-evening">Seara</label>
+      </div>
+      <p class="error-msg" id="error-time"></p>
+    </fieldset>
+
+    <div class="field" id="field-message">
+      <label for="message">Observații</label>
+      <textarea id="message" name="message" data-testid="textarea-message"></textarea>
+    </div>
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="terms" name="terms" data-testid="checkbox-terms">
+      <label for="terms">Sunt de acord cu prelucrarea datelor personale *</label>
+    </div>
+    <p class="error-msg" id="error-terms"></p>
+
+    <button type="submit" data-testid="submit-button">Trimite programarea</button>
+  </form>
+
+  <div class="success" id="success-message" data-testid="success-message">
+    <strong>Programare trimisă!</strong>
+    <span id="success-text"></span>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('booking-form');
+  const success = document.getElementById('success-message');
+
+  function setError(fieldId, errorId, msg) {
+    document.getElementById(fieldId).classList.toggle('invalid', !!msg);
+    document.getElementById(errorId).textContent = msg || '';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    success.classList.remove('visible');
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const course = form.course.value;
+    const time = form.querySelector('input[name="time"]:checked');
+    const terms = form.terms.checked;
+
+    let valid = true;
+
+    if (!name) { setError('field-name', 'error-name', 'Introdu numele tău.'); valid = false; }
+    else setError('field-name', 'error-name', '');
+
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!emailOk) { setError('field-email', 'error-email', 'Email invalid.'); valid = false; }
+    else setError('field-email', 'error-email', '');
+
+    if (!course) { setError('field-course', 'error-course', 'Alege un curs.'); valid = false; }
+    else setError('field-course', 'error-course', '');
+
+    if (!time) { document.getElementById('error-time').textContent = 'Alege o perioadă.'; valid = false; }
+    else document.getElementById('error-time').textContent = '';
+
+    if (!terms) { document.getElementById('error-terms').textContent = 'Trebuie să fii de acord.'; valid = false; }
+    else document.getElementById('error-terms').textContent = '';
+
+    if (!valid) return;
+
+    document.getElementById('success-text').textContent =
+      name + ', te așteptăm la cursul de ' + course + ' (' + time.value + '). Confirmăm pe ' + email + '.';
+    success.classList.add('visible');
+    form.reset();
+  });
+</script>
+</body>
+</html>
